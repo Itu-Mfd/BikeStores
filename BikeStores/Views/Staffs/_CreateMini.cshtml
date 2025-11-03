@@ -1,0 +1,34 @@
+﻿@*@model BikeStores.Models.Staff
+@using (Html.BeginForm("Create", "Staffs", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="mb-2">
+        <label class="form-label">First Name</label>
+        @Html.TextBoxFor(m => m.first_name, new { @class = "form-control" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Last Name</label>
+        @Html.TextBoxFor(m => m.last_name, new { @class = "form-control" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Email</label>
+        @Html.TextBoxFor(m => m.email, new { @class = "form-control", type = "email" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Phone</label>
+        @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Active</label>
+        @Html.TextBoxFor(m => m.active, new { @class = "form-control", type = "number", min = 0, max = 1, value = 1 })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Store</label>
+        @Html.DropDownList("store_id", null, "-- select store --", new { @class = "form-select" })
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Manager</label>
+        @Html.DropDownList("manager_id", null, "-- optional --", new { @class = "form-select" })
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+}*@

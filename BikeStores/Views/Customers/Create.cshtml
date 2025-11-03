@@ -1,0 +1,35 @@
+﻿@model BikeStores.Models.Customer
+@{
+    ViewBag.Title = "Add Customer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-primary mb-3">Add Customer</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="card p-3 bg-dark text-light">
+        <div class="mb-2">
+            <label class="form-label">First Name</label>
+            @Html.TextBoxFor(m => m.first_name, new { @class = "form-control" })
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Last Name</label>
+            @Html.TextBoxFor(m => m.last_name, new { @class = "form-control" })
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Email</label>
+            @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Phone</label>
+            @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+        </div>
+        <div class="mb-2">
+            <label class="form-label">City</label>
+            @Html.TextBoxFor(m => m.city, new { @class = "form-control" })
+        </div>
+        <button class="btn btn-success mt-3" type="submit">Save</button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary mt-3">Cancel</a>
+    </div>
+}

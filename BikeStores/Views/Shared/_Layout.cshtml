@@ -1,0 +1,83 @@
+﻿@{
+    Layout = null;
+    var appName = "🚴 BikeStore";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - @appName</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        body {
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+
+        .navbar {
+            background: #3b0764;
+        }
+
+            .navbar a, .navbar-brand {
+                color: #f5f3ff !important;
+            }
+
+        .card {
+            background: #111827;
+            border: 1px solid #312e81;
+        }
+
+        .btn-primary {
+            background: #7c3aed;
+            border-color: #7c3aed;
+        }
+
+        .btn-outline-primary {
+            border-color: #7c3aed;
+            color: #c4b5fd;
+        }
+
+        .table thead {
+            background: #1f2937;
+        }
+
+        .footer {
+            color: #9ca3af;
+        }
+
+        .form-label {
+            color: #d1d5db;
+        }
+
+        .modal-content {
+            background: #0b1220;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="@Url.Action("Index","Home")">@appName</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Maintain")">Maintain</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Report")">Reports</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container mt-4">@RenderBody()</main>
+    <footer class="text-center py-4 footer">
+        <small>&copy; @DateTime.Now.Year — BikeStore Management System</small>
+    </footer>
+
+    <!-- SCRIPTS AT BOTTOM -->
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

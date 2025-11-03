@@ -1,0 +1,26 @@
+﻿@model BikeStores.Models.Customer
+@using (Html.BeginForm("Create", "Customers", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="mb-2">
+        <label class="form-label">First Name</label>
+        @Html.TextBoxFor(m => m.first_name, new { @class = "form-control" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Last Name</label>
+        @Html.TextBoxFor(m => m.last_name, new { @class = "form-control" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Email</label>
+        @Html.TextBoxFor(m => m.email, new { @class = "form-control", type = "email" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Phone</label>
+        @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+    </div>
+    <div class="mb-2">
+        <label class="form-label">City</label>
+        @Html.TextBoxFor(m => m.city, new { @class = "form-control" })
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+}
